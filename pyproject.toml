@@ -4,13 +4,13 @@ build-backend = "hatchling.build"
 
 [project]
 name = "nomtp"
-version = "1.0.0"
+version = "0.1.0"
 description = "Network-Oriented Media Transfer Protocol - High-throughput, resilient transfer protocol"
 readme = "README.md"
 requires-python = ">=3.12"
 license = { text = "Apache-2.0" }
 authors = [
-    { name = "TypeAbdullah", email = "ognapaextra@gmail.com"}
+    { name = "TypeAbdullah", email = "ognapaextra@gmail.com" },
 ]
 keywords = [
     "protocol",
@@ -23,7 +23,7 @@ keywords = [
     "merkle-tree",
 ]
 classifiers = [
-    "Development Status :: 5 - Production/Stable",
+    "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
     "Intended Audience :: System Administrators",
     "License :: OSI Approved :: Apache Software License",
