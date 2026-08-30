@@ -207,7 +207,7 @@ class Server:
                     existing_path = self._content_hash_index[init_payload.content_hash]
                     if await self.storage.exists(existing_path):
                         if existing_path != init_payload.remote_path:
-                            await self.storage.rename(existing_path, init_payload.remote_path)
+                            await self.storage.copy(existing_path, init_payload.remote_path)
                         ack = TransferAckPayload(
                             accepted=True,
                             transfer_id=str(transfer_id),
@@ -380,6 +380,12 @@ class Server:
             elif op == "rename" and meta.target_path:
                 renamed = await self.storage.rename(meta.path, meta.target_path)
                 resp_payload = MetaRespPayload(success=renamed, operation="rename", path=meta.path)
+            elif op == "read_chunk":
+                offset = meta.extra.get("offset", 0)
+                length = meta.extra.get("length", 1024 * 1024)
+                chunk_data = await self.storage.read_chunk(meta.path, offset, length)
+                result = {"data_hex": chunk_data.hex(), "length": len(chunk_data)}
+                resp_payload = MetaRespPayload(success=True, operation="read_chunk", path=meta.path, result=result)
             else:
                 resp_payload = MetaRespPayload(success=False, operation=op, path=meta.path, error_message=f"Unknown op {op}")
 

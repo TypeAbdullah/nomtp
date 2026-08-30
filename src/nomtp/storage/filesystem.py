@@ -97,6 +97,18 @@ class FilesystemStorage(StorageBackend):
         src.replace(dst)
         return True
 
+    async def copy(self, source_path: str, target_path: str) -> bool:
+        return await asyncio.to_thread(self._copy_sync, source_path, target_path)
+
+    def _copy_sync(self, source_path: str, target_path: str) -> bool:
+        src = self._resolve_safe_path(source_path)
+        dst = self._resolve_safe_path(target_path)
+        if not src.exists():
+            return False
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, dst)
+        return True
+
     async def allocate_space(self, staging_path: str, total_size: int) -> None:
         await asyncio.to_thread(self._allocate_space_sync, staging_path, total_size)
 

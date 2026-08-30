@@ -44,6 +44,14 @@ class ObjectStorageAdapter(StorageBackend):
             return True
         return False
 
+    async def copy(self, source_path: str, target_path: str) -> bool:
+        src = source_path.strip("/")
+        dst = target_path.strip("/")
+        if src in self._objects:
+            self._objects[dst] = bytes(self._objects[src])
+            return True
+        return False
+
     async def allocate_space(self, staging_path: str, total_size: int) -> None:
         clean = staging_path.strip("/")
         self._staging[clean] = bytearray(total_size)

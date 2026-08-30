@@ -319,6 +319,27 @@ class Client:
         ctx.update_state(TransferState.TRANSFERRING)
         start_time = time.time()
 
+        semaphore = asyncio.Semaphore(parallel)
+
+        async def fetch_chunk(desc: Any) -> None:
+            async with semaphore:
+                payload = MetaOpPayload(
+                    operation="read_chunk",
+                    path=remote_path,
+                    extra={"offset": desc.offset, "length": desc.length},
+                )
+                frame = Frame.create(frame_type=FrameType.META_OP, payload=payload.encode())
+                resp = await self._connection.request(frame, timeout=self.config.timeout)
+                resp_p = MetaRespPayload.decode(resp.payload)
+                if not resp_p.success:
+                    raise NOMTPError(f"Failed to read chunk: {resp_p.error_message}")
+                raw_bytes = bytes.fromhex(resp_p.result["data_hex"])
+                await asyncio.to_thread(self._write_chunk_to_file, staging_target, desc.offset, raw_bytes)
+                ctx.mark_chunk_done(desc.index, len(raw_bytes))
+
+        if descriptors:
+            await asyncio.gather(*(fetch_chunk(d) for d in descriptors))
+
         staging_target.replace(local_target)
         ctx.update_state(TransferState.COMPLETED)
         duration = max(0.001, time.time() - start_time)
@@ -332,6 +353,11 @@ class Client:
             duration_sec=duration,
             speed_bytes_sec=total_size / duration if duration > 0 else 0,
         )
+
+    def _write_chunk_to_file(self, path: Path, offset: int, data: bytes) -> None:
+        with open(path, "r+b" if path.exists() else "w+b") as f:
+            f.seek(offset)
+            f.write(data)
 
     async def stat(self, remote_path: str) -> dict[str, Any]:
         await self.connect()

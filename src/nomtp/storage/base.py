@@ -35,6 +35,10 @@ class StorageBackend(abc.ABC):
         pass
 
     @abc.abstractmethod
+    async def copy(self, source_path: str, target_path: str) -> bool:
+        pass
+
+    @abc.abstractmethod
     async def write_chunk(self, path: str, offset: int, data: bytes) -> int:
         pass
 

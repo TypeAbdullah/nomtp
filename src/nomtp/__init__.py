@@ -19,7 +19,7 @@ from nomtp.server import Server
 from nomtp.storage import FilesystemStorage, MemoryStorage, ObjectStorageAdapter, StorageBackend
 from nomtp.transfer import TransferContext, TransferProgress, TransferState, TransferType
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 __all__ = [
     "__version__",

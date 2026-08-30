@@ -30,7 +30,7 @@ console = Console()
 
 
 @click.group()
-@click.version_option(version="0.1.0", prog_name="nomtp")
+@click.version_option(version="0.1.1", prog_name="nomtp")
 def main() -> None:
     pass
 

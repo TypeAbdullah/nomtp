@@ -23,7 +23,7 @@ export default defineConfig({
       { text: 'Protocol Spec', link: '/protocol' },
       { text: 'API Reference', link: '/api' },
       {
-        text: 'v0.1.0',
+        text: 'v0.1.1',
         items: [
           { text: 'Changelog', link: '/changelog' },
           { text: 'Roadmap', link: '/roadmap' },
