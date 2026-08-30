@@ -1,0 +1,88 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "nomtp"
+version = "1.0.0"
+description = "Network-Oriented Media Transfer Protocol - High-throughput, resilient transfer protocol"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "Apache-2.0" }
+authors = [
+    { name = "TypeAbdullah", email = "ognapaextra@gmail.com"}
+]
+keywords = [
+    "protocol",
+    "file-transfer",
+    "media-transfer",
+    "streaming",
+    "resumable",
+    "network",
+    "asyncio",
+    "merkle-tree",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Communications :: File Sharing",
+    "Topic :: Internet",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: System :: Networking",
+]
+dependencies = [
+    "cryptography>=42.0.0",
+    "click>=8.1.0",
+    "rich>=13.7.0",
+    "zstandard>=0.22.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "ruff>=0.4.0",
+    "mypy>=1.9.0",
+    "types-cryptography",
+]
+docs = [
+    "mkdocs>=1.5.0",
+    "mkdocs-material>=9.5.0",
+    "mkdocstrings[python]>=0.24.0",
+]
+
+[project.scripts]
+nomtp = "nomtp.cli:main"
+
+[project.urls]
+Homepage = "https://nomtp.abdullah.dpdns.org"
+Documentation = "https://nomtp.abdullah.dpdns.org"
+Repository = "https://github.com/TypeAbdullah/nomtp"
+Issues = "https://github.com/TypeAbdullah/nomtp/issues"
+Changelog = "https://github.com/TypeAbdullah/nomtp/blob/main/CHANGELOG.md"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/nomtp"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.mypy]
+python_version = "3.12"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
