@@ -5,8 +5,7 @@ on:
     branches: [main, master]
     paths:
       - 'docs/**'
-      - 'mkdocs.yml'
-      - 'src/**'
+      - 'package.json'
       - '.github/workflows/docs.yml'
   workflow_dispatch:
 
@@ -28,19 +27,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
-          python-version: "3.12"
+          node-version: 20
 
       - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install -e .[docs]
+        run: npm install
 
-      - name: Build Documentation
-        run: |
-          python -m mkdocs build
+      - name: Build with VitePress
+        run: npx vitepress build docs
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -48,7 +44,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: 'site'
+          path: docs/.vitepress/dist
 
       - name: Deploy to GitHub Pages
         id: deployment

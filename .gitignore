@@ -60,15 +60,22 @@ venv.bak/
 dmypy.json
 .ruff_cache/
 
-# NOMTP Local Runtime Artifacts & Temporary State
-storage/
-.nomtp-state/
-.nomtp_staging/
+# NOMTP Local Runtime Artifacts & Temporary State (Root-level only)
+/storage/
+/.nomtp-state/
+/.nomtp_staging/
 *.part
 *.nomtp.part
 .staging_*
 
-# MkDocs generated site
+# Ensure source storage package is always tracked
+!src/nomtp/storage/
+!src/nomtp/storage/**
+
+# VitePress & Node.js
+node_modules/
+docs/.vitepress/dist/
+docs/.vitepress/cache/
 site/
 
 # IDE / Editor specific files
