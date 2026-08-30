@@ -17,7 +17,8 @@ class FilesystemStorage(StorageBackend):
         self.staging_dir.mkdir(parents=True, exist_ok=True)
 
     def _resolve_safe_path(self, relative_path: str, is_staging: bool = False) -> Path:
-        clean = Path(relative_path).as_posix().lstrip("/\\")
+        normalized = str(relative_path).replace("\\", "/").lstrip("/")
+        clean = Path(normalized)
         base = self.staging_dir if is_staging else self.root
         target = (base / clean).resolve()
 
